@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: servicio-boletos-pwa
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/salud
+    envVars:
+      - key: PORT
+        value: 10000

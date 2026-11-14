@@ -1,0 +1,15 @@
+services:
+  servicio-boletos-pwa:
+    build: .
+    container_name: servicio-boletos-pwa
+    ports:
+      - "${APP_PORT:-8002}:8000"
+    environment:
+      PORT: "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/salud', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

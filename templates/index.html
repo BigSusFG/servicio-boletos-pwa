@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#315bd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boletos PWA">
+<title>Boletos PWA</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <span class="eyebrow">Sistemas Distribuidos · PWA</span>
+    <h1>Servicio Web de Boletos</h1>
+    <p>API REST + aplicación instalable para computadora y celular.</p>
+  </div>
+  <div class="top-actions">
+    <button id="installBtn" class="secondary hidden">Instalar app</button>
+    <button id="refreshBtn">Actualizar</button>
+  </div>
+</header>
+
+<main>
+<section class="card controls">
+  <label><span>Nombre del cliente</span><input id="cliente" value="Isaac"></label>
+  <label><span>Número de boletos</span><input id="totalBoletos" type="number" min="1" max="200" value="5"></label>
+  <button id="configBtn">Crear / reiniciar</button>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <div><h2>Boletos</h2><p id="resumen">Cargando...</p></div>
+    <span id="onlineState" class="status-pill">Comprobando red</span>
+  </div>
+  <div id="boletos" class="tickets"></div>
+</section>
+
+<section class="card">
+  <h2>Prueba de concurrencia</h2>
+  <p>Cinco clientes intentan apartar el mismo boleto al mismo tiempo.</p>
+  <div class="concurrency-row">
+    <input id="boletoPrueba" value="B1">
+    <button id="testBtn">Ejecutar prueba</button>
+  </div>
+  <pre id="salida">Lista para ejecutar una prueba.</pre>
+</section>
+
+<section class="card">
+  <h2>API</h2>
+  <p>Documentación automática: <a href="/docs" target="_blank">Swagger /docs</a></p>
+</section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
