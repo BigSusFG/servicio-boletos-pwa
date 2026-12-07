@@ -88,6 +88,16 @@ El proyecto incluye `Dockerfile` y `render.yaml`. Proveedores capaces de constru
 
 Para que la instalación PWA funcione correctamente fuera de `localhost`, publica el sitio mediante HTTPS.
 
+### VM con Docker (AWS EC2, Azure VM, Google Compute Engine)
+
+Clona la rama cloud-ready, copia .env.example a .env y ejecuta docker compose up -d --build. El puerto 8002 queda ligado a 127.0.0.1 por defecto. Desde tu PC abre un tunel:
+
+```bash
+ssh -L 8002:127.0.0.1:8002 usuario@IP_VM
+```
+
+Abre http://localhost:8002. El navegador considera localhost un contexto seguro para Service Worker. Para acceso publico configura un dominio o subdominio propio y un proxy inverso HTTPS con autenticacion; no publiques la API sin proteccion, pues permite reiniciar el inventario. Usa un origen independiente de otras PWA y conserva un solo proceso y replica debido al estado en memoria. Verifica /api/salud, /manifest.json y /service-worker.js. Las operaciones de compra requieren conexion; offline solo se conserva el shell.
+
 ## Nota sobre los datos
 
 Esta versión mantiene los boletos en memoria. Reiniciar el proceso o el contenedor restablece el sistema a 5 boletos. Esto corresponde al comportamiento original de la práctica; no se añadió persistencia para no modificar su lógica.
